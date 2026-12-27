@@ -1,7 +1,7 @@
 // แก้ค่าตรงนี้ที่เดียว
 window.DONATE = {
   qr: 'qr.png',            // วางรูป QR รับเงินไว้ในโฟลเดอร์นี้ ตั้งชื่อว่า qr.png
-  api: '',                 // ที่เก็บรายชื่อโดเนท (ลิงก์จาก Google Apps Script)
+  api: 'https://script.google.com/macros/s/AKfycbxd6zmndi3afyeCC9QrcAVlLUMC8dponjNkNzbUoORJOKHC1MpCiSxqgIOQeEzz-Wnp9w/exec',                 // ที่เก็บรายชื่อโดเนท (ลิงก์จาก Google Apps Script)
   payee: '',               // ชื่อผู้รับที่ขึ้นในแอปธนาคาร (ให้คนโอนเช็กก่อนกด)
   youtube: 'https://www.youtube.com/@khunfield',
   tiktok: 'https://www.tiktok.com/@khunfieldstudio',
