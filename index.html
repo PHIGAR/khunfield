@@ -96,6 +96,15 @@
     <div class="card" id="card"><img id="cardimg" alt="ป้ายห้ามประจำตัวของคุณ"><i></i></div>
     <a class="btn red" id="dl" download="ป้ายห้ามของฉัน.png">เก็บป้ายเป็นรูป</a>
     <p class="hint">หรือกดค้างที่รูปด้านบนเพื่อบันทึก</p>
+    <form class="board" id="board" hidden>
+      <h3>เอาชื่อขึ้นแท่นโดเนทไหมครับ</h3>
+      <p>ทุกคนที่เข้าเว็บจะเห็นชื่อ ยอด และป้าย<br>ชื่อขึ้นหลังผมเช็กว่าเงินเข้าแล้ว</p>
+      <label class="field"><span>ชื่อที่โชว์</span><input id="bname" maxlength="20" autocomplete="off" placeholder="ใช้ชื่อเล่นได้"></label>
+      <label class="field"><span>ยอดที่โอน</span><input id="bamt" inputmode="numeric" maxlength="6" autocomplete="off"><span>บาท</span></label>
+      <label class="field"><span>เวลาในสลิป</span><input id="btime" type="time"></label>
+      <button class="btn red" id="bsend">ส่งชื่อขึ้นแท่น</button>
+      <p id="bmsg" role="status"></p>
+    </form>
     <button class="btn line" id="share" hidden>ส่งไปอวดเพื่อน</button>
     <button class="btn line" data-go="4">แก้ป้ายใบนี้</button>
     <button class="btn line" data-go="1">กลับไปดูแท่นโดเนท</button>
@@ -124,5 +133,6 @@
 <script src="engine.js"></script>
 <script src="app.js"></script>
 <script src="fx.js"></script>
+<script src="board.js"></script>
 </body>
 </html>

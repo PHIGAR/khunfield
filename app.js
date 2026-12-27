@@ -82,7 +82,7 @@ const flip=()=>{replay($('easel'),'flip');stage.classList.toggle('neon',emat()==
 function shades(){document.querySelectorAll('#amts button').forEach(b=>{const c=b.querySelector('canvas').getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,300,270);c.setTransform(.86,0,0,.86,150,110);FE.sign(c,{mat:b.dataset.m,gl:S.gl,text:label()||'ห้ามทักตอนหิว'})})}
 
 /* ---------- เดินหน้าทีละขั้น ---------- */
-const HI={1:null,2:['เลือกได้เลยครับ มีครบทุกวัสดุ','calm'],3:['เช็กชื่อก่อนกดโอนนะครับ','calm'],4:['ขอบคุณครับ ทีนี้บอกมาว่าห้ามอะไร','joy']};
+const HI={1:null,2:['เลือกได้เลยครับ มีครบทุกวัสดุ','calm'],3:['เช็กยอดก่อนกดโอนนะครับ','calm'],4:['ขอบคุณครับ ทีนี้บอกมาว่าห้ามอะไร','joy']};
 const look=u=>{if(up===u)return;up=u;scene.style.transition=RM?'':'transform .8s cubic-bezier(.5,0,.2,1)';fit();setTimeout(()=>scene.style.transition='',850)};
 function go(n,quiet){n=+n;look(n===5);B.dataset.step=n;fit();for(let i=1;i<=5;i++)$('s'+i).hidden=i!==n;$('prog').hidden=n===1||n===5;[...$('prog').children].forEach((l,i)=>l.classList.toggle('on',i<=n-2));
  if(n===2){shades();if(!S.amt)setAmt(50,'steel',true)}flip();easel();if(n===3)pay();if(n===1)podium();
@@ -95,7 +95,7 @@ $('rules').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!b.cla
 
 /* แท่นโดเนท: รายชื่อจริงมาจาก ranks.js เท่านั้น เปิดด้วย ?demo=1 เพื่อดูตัวอย่างตอนมีคนเต็ม */
 const DEMO=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&new URLSearchParams(location.search).has('demo'),matOf=n=>n>=300?'gold':n>=100?'neon':n>=50?'steel':'paper';
-const RANK=(DEMO?[{name:'ตัวอย่าง ก',amount:500,text:'ห้ามปลุกแมว',gl:'cat'},{name:'ตัวอย่าง ข',amount:200,text:'ห้ามทักตอนหิว',gl:'bowl'},{name:'ตัวอย่าง ค',amount:60,text:'ห้ามเล่าตอนจบ',gl:'mouth'},{name:'ตัวอย่าง ง',amount:50,text:'ห้ามแอบดูจอ',gl:'eye'},{name:'ตัวอย่าง จ',amount:20,text:'ห้ามยืมแล้วลืมคืน',gl:'hand'}]:window.RANKS||[]).slice().sort((a,b)=>b.amount-a.amount);
+let RANK=(DEMO?[{name:'ตัวอย่าง ก',amount:500,text:'ห้ามปลุกแมว',gl:'cat'},{name:'ตัวอย่าง ข',amount:200,text:'ห้ามทักตอนหิว',gl:'bowl'},{name:'ตัวอย่าง ค',amount:60,text:'ห้ามเล่าตอนจบ',gl:'mouth'},{name:'ตัวอย่าง ง',amount:50,text:'ห้ามแอบดูจอ',gl:'eye'},{name:'ตัวอย่าง จ',amount:20,text:'ห้ามยืมแล้วลืมคืน',gl:'hand'}]:window.RANKS||[]).slice().sort((a,b)=>b.amount-a.amount);
 function podium(){if($('podium').firstChild)return;const sub=$('podsub');if(DEMO){const t=document.createElement('span');t.className='demo';t.textContent='ชื่อตัวอย่าง ยังไม่ใช่คนโดเนทจริง';sub.append(t)}else sub.textContent=RANK.length?'กดที่ป้ายเพื่อดูว่าฟิลด์จำใครได้':'ยังไม่มีใครขึ้นแท่น คนแรกอาจเป็นคุณ';
  [2,1,3].forEach(p=>{const d=RANK[p-1],b=document.createElement('button');b.className='spot p'+p;const mk=(t,c,x)=>{const e=document.createElement(t);e.className=c;if(x!=null)e.textContent=x;return e};
   if(p===1)b.insertAdjacentHTML('beforeend','<svg class="crown" viewBox="0 0 60 38" aria-hidden="true"><path d="M5 33 L3 9 L18 19 L30 4 L42 19 L57 9 L55 33Z" fill="#ffd75a" stroke="#1b1220" stroke-width="5" stroke-linejoin="round"/></svg>');
@@ -140,7 +140,7 @@ async function show(){if(busy)return;busy=true;B.classList.add('show');scrollTo(
   F.tgt={hand:[-120,-330],bt:-.5,ang:3.7};await wait(330);const t0=performance.now();await new Promise(d=>(function f(){const u=cl((performance.now()-t0)/190,0,1);P.plate=u;easel({p:P});u<1?requestAnimationFrame(f):d()})());SFX.thud();replay(stage,'quake');for(let i=0;i<10;i++)add(EX+(Math.random()-.5)*300,EY+118,{vx:(Math.random()-.5)*380,vy:-150,r:6,c:'#cbb3a6',l:.5,a:.6});await wait(220);
   await stroke('text',1500,P,S.mat==='gold'?'#4a2608':'#fff1c9');act=null}
  easel();F.tx=0;F.tgt={hand:[-74,-345],bt:-.05,ang:4.2};mood('joy',6);hop(760);SFX.yay();burst(EX,EY,{paper:['#e2312b','#f3e2c0','#ffc21f'],steel:['#e2312b','#fff6e6','#ffc21f'],neon:['#ff3b46','#36d7ff','#ffe36b'],gold:['#ffd75a','#fff0a8','#e3a51d']}[S.mat]);finale(S.mat);say('เสร็จแล้วครับ ใบนี้ของคุณคนเดียว','joy',6);
- store={who:S.who,sign:{mat:S.mat,gl:S.gl,text:label()}};try{localStorage.setItem('khunfield-sign',JSON.stringify(store))}catch{}
+ store={...store,who:S.who,sign:{mat:S.mat,gl:S.gl,text:label()}};try{localStorage.setItem('khunfield-sign',JSON.stringify(store))}catch{}
  const card=makeCard();await wait(RM?100:1700);F.tgt=null;look(true);
  if(!RM){const a=$('easel').animate([{transform:'none'},{transform:'translate(60px,-190px) scale(.8) rotate(-8deg)',offset:.4},{transform:'translate(223px,-352px) scale(.44) rotate(4deg)'}],{duration:720,easing:'cubic-bezier(.4,0,.3,1)'});await a.finished}
  hangMine();swing(mine,16);await card;B.classList.remove('show');stage.classList.remove('neon');busy=false;go(5,true);scrollTo({top:0,behavior:'instant'});$('s5h').focus({preventScroll:true});$('s5h').textContent=S.who?`ป้ายของ ${S.who} เสร็จแล้ว`:'ป้ายของคุณเสร็จแล้ว'}
