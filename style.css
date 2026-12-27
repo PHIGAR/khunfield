@@ -168,6 +168,17 @@ label.field{position:static}
 .board{margin:22px 0 8px;background:var(--cream);color:var(--ink);border-radius:18px;padding:16px 16px 14px}
 .board h3{margin:0 0 4px;font-size:21px;font-weight:900}.board p{font-size:16px;line-height:1.5;color:#6b4f50}
 .board .field{background:#fff;border-color:#dccbb0;margin-top:10px}.board .field input{font-weight:900;color:var(--ink);text-align:right}.board .field input::placeholder{color:#8d7478}
+.pic{display:flex;align-items:center;gap:14px;margin-top:14px;min-height:108px}
+.face{flex:none;width:108px;height:108px;border-radius:50%;border:4px solid var(--ink);background:#fff;padding:0}
+button.face{border:4px dashed var(--red);color:var(--red);display:grid;place-items:center;transition:transform .2s var(--pop)}button.face:hover{transform:scale(1.05)}button.face svg{width:42px}
+canvas.face{touch-action:none;cursor:grab}canvas.face:active{cursor:grabbing}.face[hidden],.pt[hidden]{display:none}
+.pt{min-width:0;flex:1;line-height:1.45}.pt b{display:block;font-weight:900;font-size:19px}.pt small{display:block;font-size:15.5px;color:#6b4f50}
+.pt input{display:block;width:100%;height:30px;accent-color:var(--red)}.pt span{display:flex;flex-wrap:wrap;gap:8px}.pt button{border:2px solid var(--ink);border-radius:10px;padding:5px 11px;font-size:16px;color:var(--ink)}
+.pf{border-radius:50%;object-fit:cover;background:var(--cream)}
+.spot .pf{display:block;width:var(--f);height:var(--f);margin:0 auto 5px;border:4px solid var(--ink)}.p1{--f:82px}.p2{--f:66px}.p3{--f:52px}
+.haspic .box{position:relative}.p1.haspic .box{min-height:182px}.p2.haspic .box{min-height:150px}.p3.haspic .box{min-height:120px}
+.spot.haspic .n{position:absolute;top:calc(var(--f) - 16px);left:calc(50% + var(--f)*.5 - 20px);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--cream);font-size:18px;line-height:28px}
+.rank .pf{width:36px;height:36px;vertical-align:middle;margin-right:9px}
 #bmsg{min-height:1.5em;margin-top:10px;text-align:center;color:var(--deep)}
 .podium{display:grid;grid-template-columns:1fr 1.14fr 1fr;align-items:end;gap:6px;overflow:hidden;padding-top:6px;border-bottom:8px solid #6d3b2a}
 .spot{position:relative;display:block;width:100%;min-width:0;color:var(--ink);text-align:center}
