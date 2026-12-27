@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>โดเนทให้คุณฟิลด์</title>
+<meta name="description" content="เลือกยอด สแกนโอน แล้วฟิลด์จะวาดป้ายห้ามของคุณให้ 1 ใบ">
+<meta name="theme-color" content="#1b1220">
+<link rel="preload" href="Kanit-Black.ttf" as="font" crossorigin><link rel="preload" href="Kanit-SemiBold.ttf" as="font" crossorigin>
+<meta property="og:title" content="โดเนทให้คุณฟิลด์"><meta property="og:description" content="เลือกยอด สแกนโอน แล้วฟิลด์จะวาดป้ายห้ามของคุณให้ 1 ใบ"><meta property="og:type" content="website"><meta property="og:url" content="https://phigar.github.io/khunfield/"><meta property="og:image" content="https://phigar.github.io/khunfield/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-step="1">
+<section class="stage" id="stage" aria-label="ห้องเก็บป้ายของฟิลด์">
+  <div class="scene" id="scene">
+    <div class="lay" id="l0"><div class="img back"></div></div>
+    <div class="lay" id="l1"><div id="signs"></div></div>
+    <div class="lay" id="l2"><div class="img table"></div></div>
+    <div class="mood"></div>
+    <div class="lay" id="l3"><i class="halo"></i><canvas id="easel" width="800" height="720"></canvas></div>
+    <div class="lay" id="l4"><canvas id="field"></canvas><div id="hat"><svg viewBox="0 0 60 38" aria-hidden="true"><path d="M5 33 L3 9 L18 19 L30 4 L42 19 L57 9 L55 33Z" fill="#ffd75a" stroke="#1b1220" stroke-width="5" stroke-linejoin="round"/></svg></div><button id="poke" aria-label="จิ้มฟิลด์"></button></div>
+    <button id="cord" aria-label="ดึงเชือกปิดไฟ"><i></i></button>
+    <div class="dark" id="dark"><b>ผมเขียนไว้แล้วไง<br>ห้ามปิดไฟ</b><i class="ey a"></i><i class="ey b"></i><i class="ex x1"></i><i class="ex x2"></i><i class="ex x3"></i></div>
+    <p class="say" id="say" aria-live="polite"></p>
+  </div>
+  <canvas id="fx"></canvas>
+  <button id="snd" aria-pressed="false">เปิดเสียง</button>
+</section>
+<main id="main">
+  <section class="step" id="s1">
+    <h1>โดเนทให้คุณฟิลด์</h1>
+    <p class="lead">ช่วยค่าทำการ์ตูนไทยตอนต่อไป แล้วฟิลด์จะวาดป้ายห้ามของคุณให้ 1 ใบ</p>
+    <div class="now"><button class="btn red" data-go="2">โดเนทเลย</button><button class="btn line" id="howto">ดูวิธี</button></div>
+
+    <h2>แท่นโดเนท</h2>
+    <p class="sub" id="podsub"></p>
+    <div class="podium" id="podium"></div>
+    <ol class="rank" id="rank" start="4"></ol>
+
+    <h2>ห้ามโดเนท ถ้า…</h2>
+    <p class="sub">กดเพื่อประทับตราว่าอ่านแล้ว</p>
+    <ol class="rules" id="rules">
+      <li><button data-x="scared" data-s="ข้าวสำคัญกว่าการ์ตูนครับ"><span class="no">1</span><span><b>เงินนั้นเป็นค่าข้าว</b><small>กินให้อิ่มก่อน แล้วค่อยนึกถึงผม</small></span><i>อ่านแล้ว</i></button></li>
+      <li><button data-x="mad" data-s="ยืมมาให้ผม แล้วใครจะคืนครับ"><span class="no">2</span><span><b>ต้องยืมเงินใครมา</b><small>ผมไม่รับเงินที่ต้องคืนคนอื่น</small></span><i>อ่านแล้ว</i></button></li>
+      <li><button data-x="calm" data-s="ไปถามที่บ้านก่อนครับ ผมรอได้"><span class="no">3</span><span><b>อายุไม่ถึง 18 และยังไม่ได้ขอที่บ้าน</b><small>ต้องให้ผู้ปกครองอนุญาตก่อน</small></span><i>อ่านแล้ว</i></button></li>
+    </ol>
+    <h2>ป้ายที่ผมเคยติดไว้</h2>
+    <p class="sub">กดป้าย แล้วไปดูว่าใครโดนมาก่อน</p>
+    <div class="past" id="past"></div>
+  </section>
+
+  <ol class="prog" id="prog" hidden><li>เลือกยอด</li><li>สแกนโอน</li><li>รับป้าย</li></ol>
+
+  <section class="step" id="s2" hidden>
+    <h2 tabindex="-1">อยากให้เท่าไหร่</h2>
+    <p class="sub">แต่ละยอดได้ป้ายคนละแบบ</p>
+    <div class="amts" id="amts">
+      <button data-a="20" data-m="paper"><canvas width="300" height="270"></canvas><b>20 บาท</b><small>ป้ายกระดาษ</small></button>
+      <button data-a="50" data-m="steel"><canvas width="300" height="270"></canvas><b>50 บาท</b><small>ป้ายเหล็ก</small></button>
+      <button data-a="100" data-m="neon"><canvas width="300" height="270"></canvas><b>100 บาท</b><small>ป้ายไฟนีออน</small></button>
+      <button data-a="300" data-m="gold"><canvas width="300" height="270"></canvas><b>300 บาท</b><small>ป้ายทอง</small></button>
+    </div>
+    <label class="field"><span>ยอดอื่น</span><input id="own" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="เท่าไหร่ก็ได้"><span>บาท</span></label>
+    <p class="hint">เงินนี้ช่วยค่าทำการ์ตูนตอนต่อไป<br>ไม่โดเนทก็ดูฟรีเหมือนเดิมครับ</p>
+    <div class="nav"><button class="btn line" data-go="1">กลับ</button><button class="btn red" data-go="3" id="to3">ไปหน้าโอน</button></div>
+  </section>
+
+  <section class="step" id="s3" hidden>
+    <h2 tabindex="-1" id="payh">สแกน QR นี้</h2>
+    <div class="pay">
+      <div class="qr" id="qr"><div class="noqr"><b>ยังไม่เปิดรับเงิน</b><span>เร็ว ๆ นี้ครับ<br>ระหว่างนี้ทำป้ายเล่นได้ฟรี</span></div></div>
+      <p class="how" id="how"></p>
+      <a class="btn line" id="save" download="qr-khunfield.png" hidden>บันทึก QR ลงมือถือ</a>
+      <button class="btn red" data-go="4" id="done">โอนแล้ว ไปรับป้าย</button>
+      <p class="note" id="paynote">ผมเช็กยอดในหน้านี้ไม่ได้ แต่ผมเชื่อคุณ</p>
+    </div>
+    <button class="btn line" data-go="2">กลับ</button>
+  </section>
+
+  <section class="step" id="s4" hidden>
+    <h2 tabindex="-1">ป้ายของคุณห้ามอะไร</h2>
+    <p class="sub">พิมพ์แล้วดูบนขาตั้งได้เลย</p>
+    <label class="field ban"><span>ห้าม</span><input id="ban" maxlength="26" autocomplete="off" enterkeyhint="done" placeholder="ทักตอนหิว"></label>
+    <button class="btn line" id="dice">คิดไม่ออก ให้ฟิลด์คิดให้</button>
+    <h3>รูปบนป้าย</h3>
+    <div class="gls" id="gls"></div>
+    <label class="field"><span>ชื่อคุณ</span><input id="who" maxlength="20" autocomplete="off" enterkeyhint="done" placeholder="ไม่ใส่ก็ได้"></label>
+    <button class="btn red" id="paint">ให้ฟิลด์วาดเลย</button>
+    <button class="btn line" data-go="3">กลับไปหน้า QR</button>
+  </section>
+
+  <section class="step" id="s5" hidden>
+    <h2 tabindex="-1" id="s5h">ป้ายของคุณเสร็จแล้ว</h2>
+    <p class="sub">ผมแขวนไว้บนผนังแล้ว<br>เปิดเว็บจากเครื่องนี้ก็ยังเห็นอยู่</p>
+    <div class="card" id="card"><img id="cardimg" alt="ป้ายห้ามประจำตัวของคุณ"><i></i></div>
+    <a class="btn red" id="dl" download="ป้ายห้ามของฉัน.png">เก็บป้ายเป็นรูป</a>
+    <p class="hint">หรือกดค้างที่รูปด้านบนเพื่อบันทึก</p>
+    <button class="btn line" id="share" hidden>ส่งไปอวดเพื่อน</button>
+    <button class="btn line" data-go="4">แก้ป้ายใบนี้</button>
+    <button class="btn line" data-go="1">กลับไปดูแท่นโดเนท</button>
+  </section>
+</main>
+<dialog id="intro" aria-labelledby="ih">
+  <div class="win" aria-hidden="true">
+    <div class="pane"><i class="lamp"></i><canvas id="wf"></canvas></div>
+    <div class="ban0"><span>ห้ามงง!</span></div>
+    <p class="say isay off" id="isay"></p>
+    <div class="shut l"></div><div class="shut r"></div><i class="sill"></i>
+  </div>
+  <div class="tell">
+    <h2 id="ih">ที่นี่คือที่โดเนท<br>ให้ช่องคุณฟิลด์</h2>
+    <ol class="how3" id="how3">
+      <li><svg viewBox="0 0 100 84"><g stroke="#1b1220" stroke-width="4.5" stroke-linejoin="round"><g class="c3"><rect x="40" y="12" width="46" height="34" rx="6" fill="#ffc21f"/></g><g class="c2"><rect x="28" y="22" width="50" height="37" rx="6" fill="#fff"/></g><g class="c1"><rect x="12" y="32" width="58" height="42" rx="7" fill="#e2312b"/></g></g><text class="c1" x="41" y="62" text-anchor="middle" font-family="K" font-weight="900" font-size="26" fill="#fff6e6">50</text></svg><b>เลือกยอด</b></li>
+      <li><svg viewBox="0 0 100 84"><rect x="27" y="4" width="46" height="76" rx="9" fill="#1b1220"/><rect x="33" y="12" width="34" height="58" rx="3" fill="#fff"/><g fill="#1b1220"><path d="M37 24h10v10H37zM53 24h10v10H53zM37 40h10v10H37z"/><path d="M52 39h4v4h-4zM59 39h4v4h-4zM55 45h4v5h-4zM61 47h3v4h-3z"/></g><g fill="#fff"><path d="M40 27h4v4h-4zM56 27h4v4h-4zM40 43h4v4h-4z"/></g><rect class="scan" x="30" y="20" width="40" height="4" rx="2" fill="#e2312b"/></svg><b>สแกนโอน</b></li>
+      <li><svg viewBox="0 0 100 84"><g stroke="#1b1220" stroke-width="4" stroke-linejoin="round"><path d="M8 62h28v18H8z" fill="#fff"/><path d="M64 68h28v12H64z" fill="#e2312b"/><path d="M36 50h28v30H36z" fill="#ffc21f"/></g><g class="drop"><circle cx="50" cy="26" r="19" fill="#1b1220"/><circle cx="50" cy="26" r="12" fill="#fff6e6" stroke="#e2312b" stroke-width="6"/><path d="M41 17l18 18" stroke="#e2312b" stroke-width="6"/></g></svg><b>รับป้าย</b></li>
+    </ol>
+    <button class="btn red" id="inow">โดเนทเลย</button>
+    <button class="btn line" id="ilook">ขอดูห้องกับแท่นก่อน</button>
+  </div>
+</dialog>
+<script src="config.js"></script>
+<script src="ranks.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script src="fx.js"></script>
+</body>
+</html>
